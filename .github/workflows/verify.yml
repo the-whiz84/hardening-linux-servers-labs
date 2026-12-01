@@ -1,0 +1,44 @@
+name: Verify companion labs
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Validate shell scripts
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' script; do
+            echo "Checking ${script}"
+            bash -n "${script}"
+            shellcheck -S error "${script}"
+          done < <(find . -path './.git' -prune -o -name '*.sh' -print0 | sort -z)
+
+      - name: Validate YAML and JSON files
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import yaml
+
+          root = pathlib.Path(".")
+          for path in sorted(root.rglob("*")):
+              if ".git" in path.parts or not path.is_file():
+                  continue
+              if path.suffix in {".yaml", ".yml"}:
+                  yaml.safe_load(path.read_text(encoding="utf-8"))
+              elif path.suffix == ".json":
+                  json.loads(path.read_text(encoding="utf-8"))
+          print("YAML and JSON syntax checks passed.")
+          PY

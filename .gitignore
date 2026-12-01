@@ -1,0 +1,18 @@
+# Local environment secrets (copy env.template to .env; never commit .env)
+.env
+.env.*
+*.env
+
+# TLS state, keys, and database dumps
+acme.json
+*.pem
+*.key
+*.crt
+*.sql
+*.sql.gz
+*.sqlite3
+*.bak
+
+# OS and editor files
+.DS_Store
+*.swp

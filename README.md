@@ -1,0 +1,81 @@
+# Hardening Linux Servers: Companion Labs
+
+Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Working scripts and configurations for *Hardening Linux Servers* by Radu Chiriac.
+
+Book hub, release updates, and errata: [https://the-whiz.dev/hls](https://the-whiz.dev/hls)
+
+## Quick start
+
+Clone the repository and check out the release tag matching your edition (`v1.0` once published):
+
+```bash
+git clone https://github.com/the-whiz84/hardening-linux-servers-labs.git
+cd hardening-linux-servers-labs
+git checkout v1.0
+```
+
+## Pinned software versions
+
+### Operating systems
+
+| Component | Pinned version | Official docs URL |
+| :-- | :-- | :-- |
+| Red Hat Enterprise Linux | 10.3 (kernel `6.12.0-264.21.1.el10_3` latest errata) | https://access.redhat.com/support/policy/updates/errata ; https://access.redhat.com/kb/red-hat-enterprise-linux-release-dates |
+| RHEL access for readers | Red Hat Developer Subscription for Individuals: no cost, 16 physical or virtual systems, full updates and errata, self-support. For individuals only, not corporate use | https://developers.redhat.com/articles/faqs-no-cost-red-hat-enterprise-linux |
+| Ubuntu Server | 26.04.1 LTS "Resolute Raccoon" (kernel `linux 7.0.0-44.44`) | https://ubuntu.com/about/release-cycle ; https://documentation.ubuntu.com/release-notes/26.04/ |
+| AlmaLinux / Rocky Linux | 10.3 rebuilds, named once as expected to work but untested | https://almalinux.org ; https://rockylinux.org |
+
+### Packages by chapter
+
+| Component (chapter) | RHEL 10.3 | Ubuntu 26.04 |
+| :-- | :-- | :-- |
+| dnf / dnf-automatic (Ch 2–3) | `4.20.0-28.el10` | — |
+| yum-utils / needs-restarting (Ch 3) | `4.7.0-12.el10` | — |
+| unattended-upgrades (Ch 3) | — | `2.12ubuntu9` |
+| needrestart (Ch 3) | — | `3.11-1ubuntu2.26.04.1` |
+| Ubuntu Pro client (Ch 2) | — | `ubuntu-advantage-tools 38ubuntu0~26.04` |
+| kpatch (Ch 3, 10) | `0.9.10-20.el10` (+ `kpatch-patch` per kernel) | Canonical Livepatch (snap client) |
+| sudo (Ch 4) | `1.9.17-10.p2.el10_3.13` (1.9.17p2) | `1.9.17p2-1ubuntu3.2` |
+| PAM (Ch 4) | `pam 1.6.1-11.el10`, `authselect 1.5.3-1.el10`, `libpwquality 1.4.5-13.el10` | `pam 1.7.0-5ubuntu3.2`, `libpwquality 1.4.5-5build1` |
+| OpenSSH (Ch 5) | `openssh-server 9.9p1-34.el10_3` | `openssh 1:10.2p1-2ubuntu3.8` |
+| crypto-policies (Ch 5) | `20260811-1.git4dcd294.el10` | — |
+| firewalld / nftables (Ch 6) | `firewalld 2.4.3-4.el10_2`, `nftables 1.1.5-6.el10_2` | `ufw 0.36.2-9build1`, `nftables 1.1.6-1` |
+| Brute-force throttling (Ch 6.4) | `fail2ban` **not in RHEL repos** (EPEL only) | `fail2ban 1.1.0-9` (universe); `crowdsec 1.4.6` in universe is years behind upstream |
+| SELinux (Ch 7–8) | `selinux-policy 42.1.27-2.el10_3.2`, `policycoreutils 3.11-1.el10`, `setroubleshoot-server 3.3.37-2.el10` | — |
+| AppArmor (Ch 7–8) | — | `apparmor 5.0.2-0ubuntu1~26.04.1` |
+| PHP / php-fpm (Ch 8) | `php 8.3.37-1.el10_3` (default stream); `php8.4 8.4.28-1.el10_3` | `php8.5 8.5.4-0ubuntu1.6` |
+| Apache httpd (Ch 8) | `httpd 2.4.63-13.el10_2.8` | `apache2 2.4.66-2ubuntu2.9` |
+| fapolicyd (Ch 8) | `2.0.1-1.el10` | — |
+| systemd (Ch 9) | `257-33.el10` | `259.9-0ubuntu0.1` |
+| Kernel (Ch 10) | `6.12.0-264.21.1.el10_3` | `linux 7.0.0-44.44` |
+| audit (Ch 11) | `audit 4.2.1-3.el10` | `audit 1:4.1.2-1ubuntu0.1` |
+| AIDE (Ch 11) | `0.19.2-7.el10` | `0.19.2-3` |
+| rsyslog (Ch 11) | `8.2604.0-5.el10_3.1` | `8.2512.0-1ubuntu4.3` |
+| Podman / crun (Ch 12) | `podman 6.1.4-1.el10_3`, `crun 1.30.1-2.el10_2`, `container-selinux 2.250.0-1.el10` | `podman 5.7.0+ds2-3build1` (universe) |
+| Image scanner (Ch 12.2) | Trivy `v0.76.2` (2026-11-05) | Trivy `v0.76.2` |
+| OpenSCAP / SSG (Ch 13) | `openscap-scanner 1.4.6-1.el10_3`, `scap-security-guide 0.1.82-2.el10_2` | `openscap 1.4.3+dfsg-1ubuntu1`, `scap-security-guide 0.1.79-1` (universe) |
+| glibc / OpenSSL (context) | `glibc 2.39-147.el10_3`, `openssl 3.5.9-1.el10_3` | `glibc 2.43-2ubuntu2.7`, `openssl 3.5.5-1ubuntu3.7` |
+
+## Chapter lab directories
+
+| Lab | Lesson | Files | Expected result |
+| :-- | :-- | :-- | :-- |
+| lib | all | `lib/os.sh` | Guards behave per the contract on both OSes and in CI |
+| 01-preflight | 1.3 | `check-env.sh`, `versions.sh` | OS, version, kernel, RHEL subscription status, SELinux/AppArmor mode, Book 1 stack yes/no; `versions.sh` prints every `version-register.md` package |
+| 02-intel | 2.2–2.3 | `kev-pull.sh`, `kev-pull.service`, `kev-pull.timer`, `advisory-check-rhel.sh`, `advisory-check-ubuntu.sh`, `kev-match.sh` | Daily KEV copy refreshed by timer; pending Critical/Important advisories listed; installed packages matched against KEV entries |
+| 03-patch | 3.2–3.4 | `patch-run-rhel.sh`, `patch-run-ubuntu.sh`, `prepost-check.sh`, `livepatch-status-rhel.sh`, `livepatch-status-ubuntu.sh`, `automatic.conf`, `50unattended-upgrades`, `book1-image-update.sh` | Staged patch run with before/after versions and reboot detection; livepatch state; `dnf history undo` rollback; security-only auto-updates; Book 1 stacks healthy after image update and rollback |
+| 04-accounts | 4.1–4.3 | `account-audit.sh`, `ops-sudoers`, `sudo-audit.sh`, `faillock.conf`, `authselect-rhel.sh`, `pam-ubuntu.sh` | Account table with password-field state; `visudo -c` clean; sudo I/O log replay; faillock lockout and reset |
+| 05-ssh | 5.1–5.4 | `10-hardening.conf`, `verify-sshd.sh`, `ca-setup.sh`, `sign-user.sh`, `sign-host.sh`, `crypto-check.sh`, `book1-ssh-tailnet.sh`, `book1-policy.hujson` | `sshd -T` shows no password auth; cert login works and expired cert fails; KEX list matches policy; Book 1 SSH reachable only over the tailnet |
+| 06-network | 6.1–6.4 | `listen-audit.sh`, `firewalld-setup-rhel.sh`, `ufw-setup-ubuntu.sh`, `nft-inspect.sh`, `nftables.conf` (fresh Ubuntu option), `scan-patterns.sh`, `nft-ratelimit.conf`, `jail.local` (optional fail2ban), `book1-ports-check.sh`, `book1-ratelimit.yaml` | Every listener mapped to a unit; default-deny verified; ruleset annotated; `PerSourcePenalties` active and scan sources dropped by the nftables meter; Book 1 ports still bound correctly; Traefik returns 429 over the limit |
+| 07-mac | 7.1–7.3 | `selinux-check-rhel.sh`, `selinux-fix-demo-rhel.sh`, `apparmor-check-ubuntu.sh`, `usr.local.bin.demo` | SELinux enforcing; denial diagnosed with `audit2why` and fixed without permissive mode; AppArmor profile in enforce mode |
+| 08-web | 8.1–8.4 | `php-inventory.sh`, `httpd-confine-rhel.sh`, `apache2-confine-ubuntu.sh`, `www-app.conf`, `apache-limits.conf`, `php-mitigations.ini`, `fapolicyd-rhel.sh`, `book1-traefik-security.yaml`, `book1-headers-check.sh` | Every PHP on the host found and compared with PHP2Shell fixed builds; webroot writes and outbound connects denied and logged; oversized requests rejected; fapolicyd blocks an untrusted binary; Book 1 headers present |
+| 09-systemd | 9.1–9.3 | `exposure-report.sh`, `httpd-sandbox.conf`, `php-fpm-sandbox.conf`, `book1-restic-sandbox.conf`, `book1-backup-verify.sh` | Exposure scores drop; services healthy; Book 1 backup and test restore still succeed |
+| 10-kernel | 10.1–10.3 | `kernel-status.sh`, `90-hardening.conf`, `sysctl-verify.sh`, `blacklist-hardening.conf`, `boot-check.sh` | Running vs installed kernel and livepatch state; sysctl values match; `algif_aead` and unused ESP/ebtables modules refuse to load (Copy Fail and Fragnesia mitigations); Secure Boot and lockdown state reported |
+| 11-audit | 11.1–11.3 | `50-hardening.rules`, `audit-verify.sh`, `aide-check.service`, `aide-check.timer`, `aide-rebaseline.sh`, `journald-retention.conf`, `forward-logs.sh` | Rules loaded with keys; test change found by `ausearch -k`; AIDE detects a planted change; logs arrive at the remote receiver |
+| 12-containers | 12.1–12.3 | `podman-rootless-rhel.sh`, `trivy-install.sh`, `image-scan.sh`, `book1-image-audit.sh`, `book1-daemon.json`, `book1-compose-hardening.yaml`, `book1-stack-check.sh` | Rootless Podman with SELinux labels; Trivy checksum and signature verified before install; image scan report; Book 1 Alpine images show no sshd or password-capable accounts; Book 1 stacks healthy after each daemon and Compose hardening step |
+| 13-compliance | 13.1–13.3 | `scan-rhel.sh`, `scan-ubuntu.sh`, `remediate-review.sh`, `exceptions.md` | CIS server profile report on RHEL; Ubuntu report (content TBD); re-scan after reviewed fixes |
+| 14-incident | 14.1–14.3 | `triage.sh`, `post-patch-check.sh` | One-page triage per host; post-patch verification and compromise check |
+
+## License
+
+Companion scripts, configuration files, and templates in this repository are licensed under the MIT License; see [LICENSE](LICENSE). Book prose and diagrams remain Copyright 2026 Radu Chiriac, all rights reserved.
