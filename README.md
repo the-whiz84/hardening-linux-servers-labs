@@ -22,7 +22,7 @@ git checkout v1.0
 | :-- | :-- | :-- |
 | Red Hat Enterprise Linux | 10.3 (kernel `6.12.0-264.21.1.el10_3` latest errata) | https://access.redhat.com/support/policy/updates/errata ; https://access.redhat.com/kb/red-hat-enterprise-linux-release-dates |
 | RHEL access for readers | Red Hat Developer Subscription for Individuals: no cost, 16 physical or virtual systems, full updates and errata, self-support. For individuals only, not corporate use | https://developers.redhat.com/articles/faqs-no-cost-red-hat-enterprise-linux |
-| Ubuntu Server | 26.04.1 LTS "Resolute Raccoon" (kernel `linux 7.0.0-44.44`) | https://ubuntu.com/about/release-cycle ; https://documentation.ubuntu.com/release-notes/26.04/ |
+| Ubuntu Server | 26.04.1 LTS "Resolute Raccoon" (kernel `7.0.0-44-generic` / `linux 7.0.0-44.44`) | https://ubuntu.com/about/release-cycle ; https://documentation.ubuntu.com/release-notes/26.04/ |
 | AlmaLinux / Rocky Linux | 10.3 rebuilds, named once as expected to work but untested | https://almalinux.org ; https://rockylinux.org |
 
 ### Packages by chapter
@@ -40,21 +40,39 @@ git checkout v1.0
 | OpenSSH (Ch 5) | `openssh-server 9.9p1-34.el10_3` | `openssh 1:10.2p1-2ubuntu3.8` |
 | crypto-policies (Ch 5) | `20260811-1.git4dcd294.el10` | — |
 | firewalld / nftables (Ch 6) | `firewalld 2.4.3-4.el10_2`, `nftables 1.1.5-6.el10_2` | `ufw 0.36.2-9build1`, `nftables 1.1.6-1` |
-| Brute-force throttling (Ch 6.4) | `fail2ban` **not in RHEL repos** (EPEL only) | `fail2ban 1.1.0-9` (universe); `crowdsec 1.4.6` in universe is years behind upstream |
+| Brute-force throttling (Ch 6.4) | `fail2ban` **not in RHEL repos** (EPEL only) | `fail2ban 1.1.0-9` (universe); `crowdsec 1.4.6-10.1` in universe is years behind upstream |
 | SELinux (Ch 7–8) | `selinux-policy 42.1.27-2.el10_3.2`, `policycoreutils 3.11-1.el10`, `setroubleshoot-server 3.3.37-2.el10` | — |
 | AppArmor (Ch 7–8) | — | `apparmor 5.0.2-0ubuntu1~26.04.1` |
 | PHP / php-fpm (Ch 8) | `php 8.3.37-1.el10_3` (default stream); `php8.4 8.4.28-1.el10_3` | `php8.5 8.5.4-0ubuntu1.6` |
 | Apache httpd (Ch 8) | `httpd 2.4.63-13.el10_2.8` | `apache2 2.4.66-2ubuntu2.9` |
 | fapolicyd (Ch 8) | `2.0.1-1.el10` | — |
 | systemd (Ch 9) | `257-33.el10` | `259.9-0ubuntu0.1` |
-| Kernel (Ch 10) | `6.12.0-264.21.1.el10_3` | `linux 7.0.0-44.44` |
+| Kernel (Ch 10) | `6.12.0-264.21.1.el10_3` | `7.0.0-44-generic` (`linux 7.0.0-44.44`) |
 | audit (Ch 11) | `audit 4.2.1-3.el10` | `audit 1:4.1.2-1ubuntu0.1` |
 | AIDE (Ch 11) | `0.19.2-7.el10` | `0.19.2-3` |
 | rsyslog (Ch 11) | `8.2604.0-5.el10_3.1` | `8.2512.0-1ubuntu4.3` |
 | Podman / crun (Ch 12) | `podman 6.1.4-1.el10_3`, `crun 1.30.1-2.el10_2`, `container-selinux 2.250.0-1.el10` | `podman 5.7.0+ds2-3build1` (universe) |
-| Image scanner (Ch 12.2) | Trivy `v0.76.2` (2026-11-05) | Trivy `v0.76.2` |
+| Image scanner (Ch 12.2) | Trivy `v0.77.0` (2026-12-01) | Trivy `v0.77.0` (2026-12-01) |
 | OpenSCAP / SSG (Ch 13) | `openscap-scanner 1.4.6-1.el10_3`, `scap-security-guide 0.1.82-2.el10_2` | `openscap-scanner 1.4.3+dfsg-1ubuntu1`, `ssg-debderived 0.1.79-1` (universe) |
 | glibc / OpenSSL (context) | `glibc 2.39-147.el10_3`, `openssl 3.5.9-1.el10_3` | `glibc 2.43-2ubuntu2.7`, `openssl 3.5.5-1ubuntu3.7` |
+
+### Book 1 stack baseline (Ubuntu host A)
+
+| Component | Book 1 launch pin | Book 2 updated pin | Package or immutable `@sha256` digest |
+| :-- | :-- | :-- | :-- |
+| Docker Engine | `29.10.1` | `29.10.1` | `docker-ce 5:29.10.1-1~ubuntu.26.04~resolute` (`containerd.io 2.4.2-4~ubuntu.26.04~resolute`) |
+| Docker Compose plugin | `v5.8.0` | `v5.8.1` | `docker-compose-plugin 5.8.1-1~ubuntu.26.04~resolute` |
+| Tailscale | `v1.104.7` | `v1.104.7` | `tailscale 1.104.7` |
+| Restic | `v0.20.0` | `v0.20.0` | `restic 0.20.0` (`go1.27.4`) |
+| SQLite CLI | `3.46.1-9ubuntu0.4` | `3.46.1-9ubuntu0.5` | `sqlite3 3.46.1-9ubuntu0.5` (`resolute-security`) |
+| Traefik | `traefik:v3.7.19` | `traefik:v3.8.0` | `sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17` |
+| Traefik whoami | `traefik/whoami:v1.11` | `traefik/whoami:v1.12.0` | `sha256:c4717a8d1f0134a7444e24f881160e033991f23027c6c5a9a3f8fd22e70d1d44` |
+| PostgreSQL | `postgres:18.7-alpine` | `postgres:18.7-alpine` | `sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71` |
+| Valkey | `valkey/valkey:9.2.0-alpine` | `valkey/valkey:9.2.1-alpine` | `sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742` |
+| Miniflux | `miniflux/miniflux:2.3.5` | `miniflux/miniflux:2.3.6` | `sha256:80e9be0525e4aa9f73af94eeead7aa95bbbde719539ca0622ff9c344c6c7e4bf` |
+| Vaultwarden | `vaultwarden/server:1.37.5` | `vaultwarden/server:1.37.5` | `sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f` |
+| Uptime Kuma | `louislam/uptime-kuma:2.5.1-rootless` | `louislam/uptime-kuma:2.5.13-rootless` | `sha256:26b0f4875aba3fb320be37e797bf1f510c79354bf14e722d15146cb7fdf4de50` |
+| Dozzle | `amir20/dozzle:v11.5.0` | `amir20/dozzle:v11.6.0` | `sha256:1c9b6b9f6b020482ad79059733b78105dd4e66e349fe451e00e140e20462fc8c` |
 
 ## Chapter lab directories
 
