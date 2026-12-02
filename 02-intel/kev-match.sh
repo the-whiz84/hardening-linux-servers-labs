@@ -22,13 +22,16 @@ tmp_cves="$(mktemp /tmp/hls-host-cves.XXXXXX)"
 trap 'rm -f "${tmp_cves:-}" "${res:-}"' EXIT
 
 if [ "$HLS_OS" = "rhel" ]; then
-  dnf updateinfo list cves --security -q 2>/dev/null \
+  dnf_out="$(dnf updateinfo list cves --security -q)" \
+    || fail "dnf updateinfo failed; check repos and network."
+  printf '%s\n' "$dnf_out" \
     | grep -oE 'CVE-[0-9]{4}-[0-9]+' | sort -u > "$tmp_cves" || true
 else
   if command -v oscap >/dev/null 2>&1 && [ -s "$OVAL_CACHE" ]; then
     res="$(mktemp /tmp/hls-oval-kev.XXXXXX.xml)"
     oscap oval eval --results "$res" "$OVAL_CACHE" \
       >/dev/null 2>&1 || true
+    [ -s "$res" ] || fail "oscap oval eval produced no results."
     python3 - "$OVAL_CACHE" "$res" <<'PY' > "$tmp_cves"
 import sys, xml.etree.ElementTree as ET
 oval_path, res_path = sys.argv[1], sys.argv[2]
@@ -56,7 +59,7 @@ for c in sorted(cves):
         print(c)
 PY
   else
-    warn "Run advisory-check-ubuntu.sh with openscap-scanner first."
+    fail "Run advisory-check-ubuntu.sh with openscap-scanner first."
   fi
 fi
 
