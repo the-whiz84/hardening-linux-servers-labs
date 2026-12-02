@@ -1,0 +1,8 @@
+Name: Enforce failed login lockout (preauth)
+Default: yes
+Priority: 300
+Auth-Type: Primary
+Auth:
+	requisite	pam_faillock.so preauth
+Auth-Initial:
+	requisite	pam_faillock.so preauth

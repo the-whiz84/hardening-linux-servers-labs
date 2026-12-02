@@ -1,0 +1,3 @@
+# RHEL sudo.ws session I/O logging (not supported by Ubuntu sudo-rs)
+Defaults log_output
+Defaults iolog_dir="/var/log/sudo-io/%{user}"

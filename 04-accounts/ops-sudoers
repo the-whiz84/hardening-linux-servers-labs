@@ -1,0 +1,9 @@
+# Portable sudo hardening (works on RHEL sudo.ws and Ubuntu sudo-rs)
+Defaults use_pty
+Defaults passwd_tries=3
+Defaults timestamp_timeout=5
+
+# Example scoped read-only alias with NOEXEC (prevents shell escapes)
+Cmnd_Alias HLS_READ = /usr/bin/systemctl status *, \
+  /usr/bin/journalctl -u *
+# %auditors ALL=(root) NOEXEC: HLS_READ

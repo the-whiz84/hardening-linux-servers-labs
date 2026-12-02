@@ -1,0 +1,13 @@
+Name: Record failed logins and check lockout (authfail)
+Default: yes
+Priority: 0
+Auth-Type: Primary
+Auth:
+	[default=die]	pam_faillock.so authfail
+Auth-Initial:
+	[default=die]	pam_faillock.so authfail
+Account-Type: Primary
+Account:
+	required	pam_faillock.so
+Account-Initial:
+	required	pam_faillock.so
