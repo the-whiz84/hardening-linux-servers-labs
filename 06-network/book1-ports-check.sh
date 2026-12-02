@@ -17,8 +17,8 @@ docker ps --format '{{.Names}}: {{.Ports}}' | sort
 
 echo "=== Verify private ports bind only to ${TS_IP:-tailscale} ==="
 bad="$(ss -tlnp 2>/dev/null \
-  | grep -E ':(8443|9443)[[:space:]]' \
-  | grep -E '0\.0\.0\.0:|\[::\]:' || true)"
+  | awk '$4 ~ /:(8443|9443)$/ && $4 ~ /^(0\.0\.0\.0|\[::\]|\*):/' \
+  || true)"
 if [ -n "$bad" ]; then
   fail "Private port exposed on wildcard address: ${bad}"
 else
