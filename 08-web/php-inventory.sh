@@ -6,7 +6,7 @@ set -euo pipefail
 require_os any
 
 if [ "$DRY_RUN" -eq 1 ]; then
-  printf '[DRY-RUN] inventory PHP packages, FPM pools, mod_php, images\n'
+  printf '[DRY-RUN] inventory PHP packages, FPM pools, mod_php\n'
   exit 0
 fi
 
