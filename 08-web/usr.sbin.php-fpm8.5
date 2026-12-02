@@ -1,0 +1,33 @@
+# AppArmor profile for PHP-FPM 8.5 on Ubuntu 26.04 LTS
+abi <abi/4.0>,
+
+include <tunables/global>
+
+profile php-fpm8.5 /usr/sbin/php-fpm8.5 {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+
+  capability setuid,
+  capability setgid,
+  capability chown,
+  capability dac_override,
+  capability kill,
+
+  network unix stream,
+  deny network inet,
+  deny network inet6,
+
+  /usr/sbin/php-fpm8.5 mr,
+  /etc/php/** r,
+  /etc/ssl/openssl.cnf r,
+  /usr/lib/php/** mr,
+  /usr/share/zoneinfo/** r,
+  /proc/sys/kernel/random/uuid r,
+  /run/php/ rw,
+  /run/php/** rwk,
+  /var/log/php8.5-fpm.log w,
+  /var/www/hls-app/ r,
+  /var/www/hls-app/** r,
+  deny /var/www/** w,
+  /tmp/** rw,
+}
