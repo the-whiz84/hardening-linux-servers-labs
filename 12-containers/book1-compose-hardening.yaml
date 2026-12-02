@@ -1,0 +1,29 @@
+# Book 1 data-tier hardening. Install as compose.override.yaml next
+# to /srv/stacks/data-tier/compose.yaml; Compose merges it on every
+# `docker compose` command. For miniflux, copy the postgres block
+# under `db:` in /srv/stacks/miniflux/compose.override.yaml.
+services:
+  postgres:
+    # The entrypoint starts as root, searches and chowns PGDATA
+    # (mode 0700), chmods it (FOWNER), then drops to postgres.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH, FOWNER, SETGID, SETUID]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    read_only: true
+    tmpfs:
+      - /var/run/postgresql
+      - /tmp
+
+  valkey:
+    # The entrypoint searches and chowns /data (mode 0750, uid 999),
+    # then switches to the valkey user.
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_READ_SEARCH, SETGID, SETUID]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    read_only: true
+    tmpfs:
+      - /tmp
