@@ -7,8 +7,8 @@ require_os rhel
 
 if [ "$DRY_RUN" -eq 1 ]; then
   printf '[DRY-RUN] dnf updateinfo summary -q\n'
-  printf '[DRY-RUN] dnf updateinfo list --security '
-  printf '--sec-severity=Critical --sec-severity=Important -q\n'
+  printf '[DRY-RUN] dnf updateinfo list --security %s -q\n' \
+    "--sec-severity=Critical --sec-severity=Important"
   printf '[DRY-RUN] dnf updateinfo list cves --security -q\n'
   exit 0
 fi
