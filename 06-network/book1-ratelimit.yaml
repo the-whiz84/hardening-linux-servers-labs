@@ -1,0 +1,22 @@
+# Book 1 Traefik dynamic middlewares: public chain + login throttling
+http:
+  middlewares:
+    public-chain:
+      chain:
+        middlewares:
+          - sec-headers@file
+          - rate-limit@file
+    login-ratelimit:
+      rateLimit:
+        average: 5
+        burst: 10
+        period: 1m
+    login-inflight:
+      inFlightReq:
+        amount: 5
+    login-chain:
+      chain:
+        middlewares:
+          - sec-headers@file
+          - login-ratelimit@file
+          - login-inflight@file

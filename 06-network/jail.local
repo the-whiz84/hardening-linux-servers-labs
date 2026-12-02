@@ -1,0 +1,10 @@
+# Optional fail2ban baseline (/etc/fail2ban/jail.local)
+[DEFAULT]
+backend = systemd
+banaction = nftables-multiport
+bantime = 1h
+findtime = 10m
+maxretry = 5
+
+[sshd]
+enabled = true
