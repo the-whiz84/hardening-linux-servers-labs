@@ -19,8 +19,10 @@ if [ "$HLS_OS" = "rhel" ]; then
     ok "mod_php is absent."
   fi
 else
-  dpkg-query -W -f='${Package} ${Version}\n' 'php*' \
-    'libapache2-mod-php*' 2>/dev/null | sort || true
+  dpkg-query -W -f='${Status}|${Package} ${Version}\n' 'php*' \
+    'libapache2-mod-php*' 2>/dev/null \
+    | awk -F'|' '$1 == "install ok installed" { print $2 }' \
+    | sort || true
   if dpkg-query -W -f='${Status}' 'libapache2-mod-php*' 2>/dev/null \
     | grep -q 'install ok installed'; then
     warn "libapache2-mod-php is installed (remove; use php-fpm)."
