@@ -69,9 +69,10 @@ ns_r = {"r": "http://oval.mitre.org/XMLSchema/oval-results-5"}
 ns_d = {"d": "http://oval.mitre.org/XMLSchema/oval-definitions-5"}
 
 rroot = ET.parse(res_path).getroot()
+xpath_r = ".//r:system/r:definitions/r:definition"
 hit_ids = {
     el.attrib["definition_id"]
-    for el in rroot.findall(".//r:system/r:definitions/r:definition", ns_r)
+    for el in rroot.findall(xpath_r, ns_r)
     if el.attrib.get("result") == "true"
 }
 droot = ET.parse(oval_path).getroot()

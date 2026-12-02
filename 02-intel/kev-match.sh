@@ -45,7 +45,9 @@ cves = set()
 for d in ET.parse(oval_path).getroot().findall(
     ".//d:definitions/d:definition", ns_d
 ):
-    if d.attrib.get("class") == "patch" and d.attrib.get("id") in hit_ids:
+    if d.attrib.get("class") != "patch":
+        continue
+    if d.attrib.get("id") in hit_ids:
         for ref in d.findall(".//d:metadata/d:reference", ns_d):
             if ref.attrib.get("source") == "CVE":
                 cves.add(ref.attrib.get("ref_id", ""))
