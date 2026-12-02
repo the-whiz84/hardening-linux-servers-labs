@@ -1,0 +1,14 @@
+[Unit]
+Description=Refresh local CISA KEV catalog JSON
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/kev-pull.sh
+StateDirectory=hls
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/hls
