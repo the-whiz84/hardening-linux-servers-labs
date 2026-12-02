@@ -4,6 +4,8 @@ Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated E
 
 Book hub, release updates, and errata: [https://the-whiz.dev/hls](https://the-whiz.dev/hls)
 
+Cited CVEs, vendor advisories, directives, and primary sources (clickable link directory for paperback and eBook readers): [REFERENCES.md](REFERENCES.md)
+
 ## Quick start
 
 Clone the repository and check out the release tag matching your edition (`v1.0` once published):
