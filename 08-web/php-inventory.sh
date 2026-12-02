@@ -37,5 +37,11 @@ else
 fi
 
 echo "=== PHP-FPM pools ==="
-ls -1 /etc/php-fpm.d/*.conf /etc/php/*/fpm/pool.d/*.conf \
-  2>/dev/null || ok "No PHP-FPM pool configs present."
+pools="$(find /etc/php-fpm.d /etc/php -name '*.conf' \
+  -path '*pool*' -o -path '/etc/php-fpm.d/*.conf' 2>/dev/null \
+  | sort || true)"
+if [ -n "$pools" ]; then
+  printf '%s\n' "$pools"
+else
+  ok "No PHP-FPM pool configs present."
+fi
