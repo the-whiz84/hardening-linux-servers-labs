@@ -1,0 +1,15 @@
+# AppArmor profile for /usr/local/bin/hls-demo (Ubuntu 26.04 LTS)
+abi <abi/4.0>,
+
+include <tunables/global>
+
+profile hls-demo /usr/local/bin/hls-demo {
+  include <abstractions/base>
+
+  /usr/bin/dash ix,
+  /usr/bin/cat ix,
+  /usr/local/bin/hls-demo r,
+  /tmp/hls-demo/ rw,
+  /tmp/hls-demo/** rw,
+  deny /etc/shadow r,
+}
