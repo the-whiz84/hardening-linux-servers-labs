@@ -1,0 +1,15 @@
+{
+  "groups": {
+    "group:admins": ["admin@example.com"]
+  },
+  "tagOwners": {
+    "tag:server": ["group:admins"]
+  },
+  "acls": [
+    {
+      "action": "accept",
+      "src": ["group:admins"],
+      "dst": ["tag:server:22,8443,9443"]
+    }
+  ]
+}
