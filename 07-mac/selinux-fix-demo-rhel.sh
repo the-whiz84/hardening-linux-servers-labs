@@ -43,12 +43,12 @@ code_before="$(curl -sS -o /dev/null -w '%{http_code}' \
   http://127.0.0.1/selinux-demo.html)"
 printf 'HTTP status before fix: %s\n' "$code_before"
 
-echo "=== Diagnose AVC denial with ausearch + audit2why ==="
+echo "=== Diagnose AVC denial with audit2why ==="
 sleep 1
-ausearch -m AVC -ts recent 2>/dev/null \
-  | audit2why | head -n 16 || true
+grep 'type=AVC' /var/log/audit/audit.log 2>/dev/null \
+  | tail -n 2 | audit2why || true
 
-echo "=== Fix label cleanly with restorecon (SELinux stays Enforcing) ==="
+echo "=== Fix label with restorecon (SELinux stays Enforcing) ==="
 restorecon -v "$WEB_FILE"
 ls -Z "$WEB_FILE"
 
