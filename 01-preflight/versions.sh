@@ -8,9 +8,13 @@ require_os any
 rpm_ver() {
   local pkg="$1"
   local ver
-  ver="$(rpm -q --qf '%{VERSION}-%{RELEASE}\n' "$pkg" 2>/dev/null \
-    | sort -V | tail -n 1 || true)"
-  printf '%-28s %s\n' "$pkg" "${ver:-not installed}"
+  if rpm -q "$pkg" >/dev/null 2>&1; then
+    ver="$(rpm -q --qf '%{VERSION}-%{RELEASE}\n' "$pkg" \
+      | sort -V | tail -n 1)"
+    printf '%-28s %s\n' "$pkg" "$ver"
+  else
+    printf '%-28s not installed\n' "$pkg"
+  fi
 }
 
 deb_ver() {
@@ -74,7 +78,7 @@ else
     openssh-server ufw nftables fail2ban apparmor
     apparmor-utils php8.5-fpm apache2 systemd auditd
     aide aide-common rsyslog rsyslog-openssl podman
-    cosign jq curl bzip2 mokutil python3 rust-coreutils
+    cosign jq curl bzip2 mokutil rust-coreutils
     openscap-scanner ssg-debderived libc6 openssl
   )
   for pkg in "${ubuntu_pkgs[@]}"; do
