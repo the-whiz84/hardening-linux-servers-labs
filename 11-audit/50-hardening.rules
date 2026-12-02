@@ -1,0 +1,25 @@
+## /etc/audit/rules.d/50-hardening.rules (RHEL 10 and Ubuntu 26.04)
+## Load with: sudo augenrules --load
+
+## Identity files
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/gshadow -p wa -k identity
+
+## sudo rules (sudo.ws on RHEL, sudo-rs on Ubuntu read the same files)
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d/ -p wa -k sudoers
+
+## SSH server configuration
+-w /etc/ssh/sshd_config -p wa -k sshd
+-w /etc/ssh/sshd_config.d/ -p wa -k sshd
+
+## Commands run as root by a logged-in human (sudo, sudo-rs, su).
+## Rules match in order. The never rules first drop execve calls from
+## processes with no login (daemons, boot); the file watches above
+## still catch daemons. Then log what logged-in users run as root.
+-a never,exit -F arch=b64 -S execve -F auid=-1
+-a never,exit -F arch=b32 -S execve -F auid=-1
+-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -k root-cmd
+-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -k root-cmd

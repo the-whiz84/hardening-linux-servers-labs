@@ -1,0 +1,15 @@
+# /etc/aide/aide.conf.d/99_aide_hls_exclusions (Ubuntu 26.04)
+# The name must match ^[a-zA-Z0-9_-]+$ (no dot) or AIDE skips it.
+# Container image layers (Docker 29 keeps them under containerd)
+# change on every image update; digest pins and Trivy (Chapter 12)
+# cover them instead.
+!/var/lib/containerd
+!/var/lib/docker
+# Runtime state that changes on every container start
+!/run/containerd
+!/run/docker
+# Snap images are read-only squashfs that snapd verifies by
+# signature; hashing them adds minutes to every run.
+!/snap
+# Per-user portals AIDE cannot stat as the _aide user
+!/run/user
