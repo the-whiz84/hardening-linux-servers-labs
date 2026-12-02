@@ -35,6 +35,23 @@ else
   printf 'initcall_blacklist: not set in /proc/cmdline\n'
 fi
 
+echo "=== AF_ALG aead probe (Copy Fail control) ==="
+# Binds an AF_ALG socket to the aead type only; sends no data.
+if command -v python3 >/dev/null 2>&1; then
+  if python3 - <<'PY' 2>/dev/null
+import socket
+s = socket.socket(socket.AF_ALG, socket.SOCK_SEQPACKET)
+s.bind(("aead", "gcm(aes)"))
+PY
+  then
+    warn "AF_ALG aead bind succeeded: algif_aead is reachable."
+  else
+    ok "AF_ALG aead bind refused: algif_aead is blocked."
+  fi
+else
+  warn "python3 not found; skipping AF_ALG probe."
+fi
+
 echo "=== Unprivileged user namespaces ==="
 printf 'user.max_user_namespaces = %s\n' \
   "$(sysctl -n user.max_user_namespaces 2>/dev/null || echo n/a)"

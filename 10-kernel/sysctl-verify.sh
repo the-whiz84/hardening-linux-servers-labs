@@ -20,6 +20,12 @@ if [ "$HLS_OS" = "ubuntu" ] && [ -f /etc/sysctl.conf ]; then
   warn "/etc/sysctl.conf exists; systemd-sysctl ignores it on boot!"
 fi
 
+if [ "$HLS_OS" = "ubuntu" ] \
+  && systemctl is-enabled --quiet apport.service 2>/dev/null; then
+  warn "apport.service sets fs.suid_dumpable=2 at every boot."
+  warn "Disable it: sudo systemctl disable --now apport.service"
+fi
+
 echo "=== Verify live kernel values against ${CONF} ==="
 mismatches=0
 while IFS='=' read -r raw_k raw_v; do
