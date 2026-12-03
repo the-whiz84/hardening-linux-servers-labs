@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Book hub and published errata
+    url: https://the-whiz.dev/hls
+    about: Check the published errata before you open an issue.

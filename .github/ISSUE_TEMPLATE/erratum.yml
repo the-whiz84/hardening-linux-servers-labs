@@ -1,0 +1,33 @@
+name: Erratum or broken lab
+description: Report a lab that fails, or an error in the book text.
+title: "[Erratum]: "
+labels: ["erratum"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Lab directory or book location
+      description: For example, 03-compose, or Chapter 4, page 61.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and tool versions
+      description: The PRETTY_NAME line from /etc/os-release and the version of the tool that failed.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Full error output, or what you expected instead
+      render: text
+    validations:
+      required: true
