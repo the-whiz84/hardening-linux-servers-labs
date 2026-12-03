@@ -55,3 +55,4 @@ Clickable link directory for *Hardening Linux Servers* by Radu Chiriac (*Practic
 - **Ubuntu Security Priority Scale:** [https://ubuntu.com/security/cves/about](https://ubuntu.com/security/cves/about)
 - **Ubuntu Security Notices (USN):** [`ubuntu-security-announce` mailing list](https://lists.ubuntu.com/mailman/listinfo/ubuntu-security-announce) · [USN RSS feed](https://ubuntu.com/security/notices/rss.xml) · [Ubuntu 26.04 (Resolute) USN OVAL feed](https://security-metadata.canonical.com/oval/com.ubuntu.resolute.usn.oval.xml.bz2)
 - **Ubuntu 26.04 `sudo-rs` Reference (Lesson 4.2):** [https://ubuntu.com/server/docs/reference/other-tools/sudo-rs/](https://ubuntu.com/server/docs/reference/other-tools/sudo-rs/)
+- **Traefik v3 EntryPoints Reference (Lesson 8.4):** [https://doc.traefik.io/traefik/routing/entrypoints/](https://doc.traefik.io/traefik/routing/entrypoints/)
