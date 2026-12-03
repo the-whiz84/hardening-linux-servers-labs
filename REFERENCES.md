@@ -38,7 +38,7 @@ Clickable link directory for *Hardening Linux Servers* by Radu Chiriac (*Practic
 
 ---
 
-## Post-quantum cryptography (Chapter 5)
+## Post-quantum cryptography (Chapters 1 and 5)
 
 - **Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks (2026-06-22):** [https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/)
 - **NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM, 2024-08-13):** [https://csrc.nist.gov/pubs/fips/203/final](https://csrc.nist.gov/pubs/fips/203/final)
