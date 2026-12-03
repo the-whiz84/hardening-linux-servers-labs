@@ -38,6 +38,16 @@ Clickable link directory for *Hardening Linux Servers* by Radu Chiriac (*Practic
 
 ---
 
+## Post-quantum cryptography (Chapter 5)
+
+- **Executive Order 14412, Securing the Nation Against Advanced Cryptographic Attacks (2026-06-22):** [https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/)
+- **NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM, 2024-08-13):** [https://csrc.nist.gov/pubs/fips/203/final](https://csrc.nist.gov/pubs/fips/203/final)
+- **NIST Post-Quantum Cryptography project:** [https://csrc.nist.gov/projects/post-quantum-cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- **ONCD, NSA, and CISA joint statement on recent advances in cryptographic and cybersecurity capabilities (2026-12-02):** [https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)
+- **Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle joint statement on the transition to post-quantum cryptography (2026-12-02):** [https://www.anthropic.com/news/joint-statement-post-quantum-cryptography](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
+
+---
+
 ## Vendor security feeds and platform references
 
 - **Red Hat Developer Subscription for Individuals FAQ:** [https://developers.redhat.com/articles/faqs-no-cost-red-hat-enterprise-linux](https://developers.redhat.com/articles/faqs-no-cost-red-hat-enterprise-linux)
