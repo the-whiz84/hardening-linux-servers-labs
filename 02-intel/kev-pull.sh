@@ -19,7 +19,7 @@ KEV_FILE="${KEV_DIR}/kev.json"
 if [ "$DRY_RUN" -eq 1 ]; then
   printf '[DRY-RUN] mkdir -p %s\n' "$KEV_DIR"
   printf '[DRY-RUN] curl -fsSL %s -> %s\n' "$KEV_URL" "$KEV_FILE"
-  printf '[DRY-RUN] validate JSON with jq and move atomically\n'
+  printf '[DRY-RUN] validate JSON with jq and replace target\n'
   exit 0
 fi
 
