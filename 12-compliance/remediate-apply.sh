@@ -81,6 +81,9 @@ awk -F'\t' -v cr="${D}/etc-created.txt" -v ch="${D}/etc-changed.txt" '
     else if (b[$1] != $2) print $1 > ch }
   END { for (p in b) if (!(p in a)) print p > ch }' \
   "${D}/etc-before.list" "${D}/etc-after.list"
+# New entries inherit their parent's SELinux label (SSG's
+# coredump.conf.d lands as etc_t, not systemd_conf_t); fix them.
+sed 's|^|/|' "${D}/etc-created.txt" | xargs -r -d '\n' restorecon -R
 printf '/etc entries: %s created, %s changed\n' \
   "$(wc -l < "${D}/etc-created.txt")" \
   "$(wc -l < "${D}/etc-changed.txt")"
