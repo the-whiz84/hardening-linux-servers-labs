@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# First-hour triage for one CVE on this host (Lesson 14.1):
+# First-hour triage for one CVE on this host (Lesson 13.1):
 #   affected?  exposed?  KEV-listed?  exploitation likely (EPSS)?
 # Usage: sudo ./triage.sh CVE-YYYY-NNNNN [package...]
 # Reuses Chapter 2 data: /var/lib/hls/kev.json from kev-pull.sh.
@@ -145,7 +145,7 @@ else
       fi
     fi
   done
-  echo "(container rows use the image's copy: scan it, Lesson 12.2)"
+  echo "(container rows use the image's copy: scan it, Lesson 14.2)"
 fi
 printf 'Verdict: %s\n' "$exposed"
 
@@ -180,7 +180,7 @@ if [ "$affected" = "no" ]; then
 elif [ "$affected" = "patched" ]; then
   echo "PATCHED: confirm with post-patch-check.sh (reboot/restarts)."
 elif [ "$kev" = yes ] || [ "$exposed" = yes ]; then
-  echo "EMERGENCY: mitigate now (14.2), patch out of band (14.3)."
+  echo "EMERGENCY: mitigate now (13.2), patch out of band (13.3)."
 elif [ "$hot" -eq 1 ]; then
   echo "EXPEDITE: patch within days, not at the monthly window."
 else

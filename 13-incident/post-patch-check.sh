@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# After an out-of-band patch (Lesson 14.3): verify what is running,
+# After an out-of-band patch (Lesson 13.3): verify what is running,
 # look for signs of compromise since a start time, and write a report.
 # Usage: sudo ./post-patch-check.sh <CVE-or-label> [--days N] [--aide]
 #                                   [package...]
@@ -149,7 +149,7 @@ sleep 1  # let tee flush the log before copying it into the report
     "$(hostname -s)" "$LABEL"
   printf '\n## Fill in\n\n'
   printf -- '- Summary (one sentence):\n- Exposure and impact:\n'
-  printf -- '- Mitigation applied (14.2) and when:\n'
+  printf -- '- Mitigation applied (13.2) and when:\n'
   printf -- '- Patch applied and when:\n- Rollback plan used? (y/n):\n'
   printf -- '- Evidence verdict (clean / suspicious, why):\n'
   printf -- '- Follow-ups (owner, date):\n'

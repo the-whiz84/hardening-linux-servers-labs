@@ -14,7 +14,7 @@ set -euo pipefail
 . "$(dirname "$0")/../lib/os.sh"
 require_os any
 if [ "$HLS_OS" = "ubuntu" ]; then
-  printf 'No SCAP remediation content for Ubuntu 26.04 yet (13.2).\n'
+  printf 'No SCAP remediation content for Ubuntu 26.04 yet (12.2).\n'
   printf 'Fix scan-ubuntu.sh findings by hand and log exceptions.\n'
   exit 0
 fi

@@ -22,7 +22,7 @@ Review by: <YYYY-MM-DD>
 
 ## Example: rhel-labs, CIS Level 1 Server, 2026-12-02
 
-The first scan after Chapters 3-12 failed 90 rules. Reviewed fixes
+The first scan after Chapters 3-11 and 14 failed 90 rules. Reviewed fixes
 for 39 rules were applied, which moved the score from 78.5% to 84.3%.
 The entries below cover the other 51. Owner: ops. Review by:
 2027-01-06.
@@ -36,8 +36,8 @@ Exceptions:
   `journald_disable_forward_to_syslog`: Lesson 11.3 keeps the
   journal locally and uses rsyslog for TLS forwarding.
 - `no_files_or_dirs_ungroupowned`: rootless Podman layers in
-  `~/.local/share/containers` use subordinate GIDs (Lesson 12.1).
-  Never `chgrp` them.
+  `~/.local/share/containers` use subordinate GIDs (Lesson 14.1).
+  Never `chgrp` them. Hosts without rootless Podman pass this rule.
 - `partition_for_tmp`: needs a new disk layout; revisit at the
   next reinstall.
 - `ensure_root_password_configured`: root is locked by design;

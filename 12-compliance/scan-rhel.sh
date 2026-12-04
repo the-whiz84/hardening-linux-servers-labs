@@ -59,7 +59,7 @@ re='<score system="urn:xccdf:scoring:default"[^>]*>[0-9.]+'
 score="$(grep -oE "$re" "${OUT}/results.xml" | sed 's/.*>//')"
 printf 'score          %s%%\n' "$score"
 
-# fails.txt: one "rule-id<TAB>title" line per failed rule (Lesson 13.3)
+# fails.txt: one "rule-id<TAB>title" line per failed rule (Lesson 12.3)
 awk -F'\t' '/^Title/ {t=$2} /^Rule/ {r=$2}
   /^Result/ && $2 == "fail" {print r "\t" t}' "${OUT}/scan.log" \
   | sed 's/^xccdf_org.ssgproject.content_rule_//' > "${OUT}/fails.txt"
