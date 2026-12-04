@@ -5,8 +5,9 @@ set -euo pipefail
 # patch window, after remediate-triage.sh and your review:
 #   remediate-apply.sh <approved-rules-file>
 # <approved-rules-file> holds one rule ID per line (as in triage.txt);
-# # comments ok. Backs up /etc, runs only the listed fix files, tests
-# sshd before reload, then re-checks only those rules.
+# # comments ok. Backs up /etc and records what the fixes change (for
+# remediate-rollback.sh), runs only the listed fix files, tests sshd
+# before reload, then re-checks only those rules.
 
 # shellcheck source=../lib/os.sh
 . "$(dirname "$0")/../lib/os.sh"
@@ -19,6 +20,7 @@ fi
 
 DS=/usr/share/xml/scap/ssg/content/ssg-rhel10-ds.xml
 PRE=xccdf_org.ssgproject.content_rule_
+TAR=(tar --selinux --acls --xattrs)
 LIST=""
 for arg in "$@"; do
   case "$arg" in
@@ -46,10 +48,20 @@ for r in "${rules[@]}"; do
   [ -r "${D}/fixes/${r}.sh" ] \
     || fail "No fix file for ${r}; run remediate-triage.sh first."
 done
+[ ! -e "${D}/etc-before.tgz" ] \
+  || fail "Fixes from ${D} already applied; rescan and triage."
+
+# snap <file>: one line per /etc entry (path, type, mode, owner,
+# size, mtime), so the rollback can tell what a batch changed.
+snap() {
+  (cd / && find etc -xdev -printf '%p\t%y %m %U:%G %s %T@\n') \
+    | sort > "$1"
+}
 
 echo "=== Back up /etc before changing it ==="
-tar -C / -czf "${D}/etc-before.tgz" etc
-printf 'Rollback: sudo tar -C / -xzf %s/etc-before.tgz\n' "$D"
+"${TAR[@]}" -C / -czf "${D}/etc-before.tgz" etc
+snap "${D}/etc-before.list"
+sysctl -a 2>/dev/null > "${D}/sysctl-before.txt"
 
 echo "=== Apply ${#rules[@]} approved fixes ==="
 for r in "${rules[@]}"; do
@@ -57,9 +69,26 @@ for r in "${rules[@]}"; do
   bash "${D}/fixes/${r}.sh"
 done
 sysctl --system >/dev/null
+
+# Record exactly what the fixes created or changed under /etc.
+snap "${D}/etc-after.list"
+: > "${D}/etc-created.txt"
+: > "${D}/etc-changed.txt"
+awk -F'\t' -v cr="${D}/etc-created.txt" -v ch="${D}/etc-changed.txt" '
+  NR == FNR { b[$1] = $2; next }
+  { a[$1] = 1
+    if (!($1 in b)) print $1 > cr
+    else if (b[$1] != $2) print $1 > ch }
+  END { for (p in b) if (!(p in a)) print p > ch }' \
+  "${D}/etc-before.list" "${D}/etc-after.list"
+printf '/etc entries: %s created, %s changed\n' \
+  "$(wc -l < "${D}/etc-created.txt")" \
+  "$(wc -l < "${D}/etc-changed.txt")"
+echo "Rollback: sudo $(dirname "$0")/remediate-rollback.sh"
+
 # SSG sshd fixes write 00-complianceascode-hardening.conf, which sorts
 # before 00-hardening.conf (Lesson 5.2) and wins; test before reload.
-sshd -t || fail "sshd config invalid; roll back from etc-before.tgz."
+sshd -t || fail "sshd config invalid; run remediate-rollback.sh."
 systemctl reload sshd
 
 echo "=== Re-check only the approved rules ==="
