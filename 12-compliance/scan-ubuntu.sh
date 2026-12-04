@@ -40,6 +40,12 @@ if [ "$DRY_RUN" -eq 1 ]; then
   exit 0
 fi
 oscap --version | head -n 1
+# Official 26.04 content replaces stage 2 once it ships (Lesson 12.2).
+ds26=/usr/share/xml/scap/ssg/content/ssg-ubuntu2604-ds.xml
+if [ -s "$ds26" ]; then
+  printf 'Found %s: prefer its CIS profiles (12.2).\n' "$ds26"
+  oscap info --profiles "$ds26" | grep -i cis || true
+fi
 install -d -m 0700 "$OUT"
 
 echo "=== 1. USN OVAL: pending security updates ==="
