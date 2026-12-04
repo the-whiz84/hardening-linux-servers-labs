@@ -79,7 +79,7 @@ fi
 echo "=== Install ==="
 run tar -C "$work" -xzf "${work}/${tarball}" trivy
 run install -m 0755 "${work}/trivy" /usr/local/bin/trivy
-# fapolicyd (Lesson 8.4) denies untrusted binaries to non-root users.
+# fapolicyd (Lesson 8.3) denies untrusted binaries to non-root users.
 if systemctl is-active -q fapolicyd 2>/dev/null; then
   for bin in /usr/local/bin/trivy /usr/local/bin/cosign; do
     [ -x "$bin" ] || [ "$DRY_RUN" -eq 1 ] || continue
