@@ -180,9 +180,10 @@ if [ "$affected" = "no" ]; then
   echo "NOT AFFECTED: record the result and close."
 elif [ "$affected" = "patched" ]; then
   echo "PATCHED: confirm with post-patch-check.sh (reboot/restarts)."
-elif [ "$kev" = yes ] || [ "$exposed" = yes ]; then
+elif [ "$kev" = yes ] && [ "$exposed" = yes ]; then
   echo "EMERGENCY: mitigate now (13.2), patch within 3 days (13.3)."
-elif [ "$hot" -eq 1 ]; then
+elif [ "$kev" = yes ] \
+  || { [ "$exposed" = yes ] && [ "$hot" -eq 1 ]; }; then
   echo "EXPEDITE: patch within days, not at the monthly window."
 else
   echo "SCHEDULED: fix in the next monthly patch window."
