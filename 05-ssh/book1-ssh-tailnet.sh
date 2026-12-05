@@ -40,7 +40,7 @@ cat <<EOF > "$CONF"
 # built-in FreeBind=yes in /lib/systemd/system/ssh.socket).
 ListenAddress ${TS_IP}
 EOF
-chmod 0644 "$CONF"
+chmod 0600 "$CONF"
 
 sshd -t
 run systemctl daemon-reload

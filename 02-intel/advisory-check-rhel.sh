@@ -7,7 +7,7 @@ require_os rhel
 
 if [ "$DRY_RUN" -eq 1 ]; then
   printf '[DRY-RUN] dnf updateinfo summary -q\n'
-  printf '[DRY-RUN] dnf updateinfo list --security %s -q\n' \
+  printf '[DRY-RUN] dnf updateinfo list %s -q\n' \
     "--sec-severity=Critical --sec-severity=Important"
   printf '[DRY-RUN] dnf updateinfo list cves --security -q\n'
   exit 0
@@ -17,7 +17,9 @@ echo "=== RHEL security advisory summary ==="
 dnf updateinfo summary -q
 
 echo "=== Pending Critical and Important advisories ==="
-adv="$(dnf updateinfo list --security \
+# dnf 4 ORs --security with --sec-severity, which would add
+# Moderate and Low RHSAs; --sec-severity alone keeps the filter.
+adv="$(dnf updateinfo list \
   --sec-severity=Critical --sec-severity=Important -q || true)"
 if [ -n "$adv" ]; then
   printf '%s\n' "$adv"

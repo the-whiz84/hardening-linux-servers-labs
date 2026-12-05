@@ -9,7 +9,7 @@ require_root
 KEYS="identity sudoers sshd root-cmd"
 
 if [ "$DRY_RUN" -eq 1 ]; then
-  printf '[DRY-RUN] list audit rules, touch sshd_config, query\n'
+  printf '[DRY-RUN] list audit rules, chmod sshd_config, query\n'
   exit 0
 fi
 
@@ -33,18 +33,18 @@ for k in $KEYS; do
   fi
 done
 
-echo "=== Test event: touch sshd_config (timestamp only) ==="
-# touch -c only updates the timestamp of the existing file, so the
-# test event can never leave sshd_config with a different mode.
-touch -c /etc/ssh/sshd_config
+echo "=== Test event: chmod sshd_config to its current mode ==="
+# A -p wa watch logs chmod even when the mode stays the same, on
+# both kernels. GNU touch -c calls only utimensat, which it skips.
+chmod "$(stat -c %a /etc/ssh/sshd_config)" /etc/ssh/sshd_config
 sleep 1
 # --input-logs: without it, ausearch reads stdin whenever stdin is
 # not a terminal (pipes, timers, cron) and silently finds nothing.
 events="$(ausearch --input-logs -k sshd -ts recent -i 2>/dev/null \
   || true)"
-line="$(printf '%s\n' "$events" | grep 'comm=touch' | tail -n 1 \
+line="$(printf '%s\n' "$events" | grep 'comm=chmod' | tail -n 1 \
   || true)"
-[ -n "$line" ] || fail "No sshd-keyed touch event in the last 10 min."
+[ -n "$line" ] || fail "No sshd-keyed chmod event in the last 10 min."
 printf '%s\n' "$line" \
   | grep -oE ' (syscall|auid|uid|comm|key)=[^ ]+' | tr -d '\n'
 printf '\n'
