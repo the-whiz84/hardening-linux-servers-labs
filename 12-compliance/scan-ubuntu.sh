@@ -6,7 +6,8 @@ set -euo pipefail
 # pairs two checks that do work today:
 #   1. oscap oval eval against Canonical's USN OVAL feed (patches)
 #   2. host controls mapped to CIS Ubuntu 24.04 IDs (the IDs come
-#      from ssg-ubuntu2404 references; recheck when CIS 26.04 ships)
+#      from ssg-ubuntu2404 references; recheck when CIS 26.04 SCAP
+#      content ships)
 # Output goes to /var/tmp/hls-scap/<timestamp>/.
 
 # shellcheck source=../lib/os.sh

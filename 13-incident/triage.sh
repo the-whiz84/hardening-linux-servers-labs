@@ -129,7 +129,8 @@ else
     grep -qF -f "$files" "$m" 2>/dev/null || continue
     where=host
     # The cgroup names the runtime. Mount namespaces and roots do
-    # not: systemd sandboxes (Ch 9) and chrooting daemons differ too.
+    # not: systemd sandboxes (Lesson 9.2) and chrooting daemons
+    # differ too.
     if grep -qE 'docker-|libpod-|kubepods|crio-' \
       "/proc/${pid}/cgroup" 2>/dev/null; then
       where=container
@@ -180,7 +181,7 @@ if [ "$affected" = "no" ]; then
 elif [ "$affected" = "patched" ]; then
   echo "PATCHED: confirm with post-patch-check.sh (reboot/restarts)."
 elif [ "$kev" = yes ] || [ "$exposed" = yes ]; then
-  echo "EMERGENCY: mitigate now (13.2), patch out of band (13.3)."
+  echo "EMERGENCY: mitigate now (13.2), patch within 3 days (13.3)."
 elif [ "$hot" -eq 1 ]; then
   echo "EXPEDITE: patch within days, not at the monthly window."
 else

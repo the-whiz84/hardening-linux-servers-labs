@@ -1,10 +1,18 @@
 # Optional fail2ban baseline (/etc/fail2ban/jail.local)
 [DEFAULT]
 backend = systemd
-banaction = nftables-multiport
+# Ban through the host firewall, never a separate nftables table.
+# Ubuntu: ufw. RHEL 10: firewallcmd-rich-rules.
+banaction = ufw
+banaction_allports = ufw
 bantime = 1h
 findtime = 10m
 maxretry = 5
 
 [sshd]
 enabled = true
+# OpenSSH 9.8+ logs failures from sshd-session, not sshd.
+# Each journalmatch line is ORed with the next.
+filter = sshd[_daemon="sshd(?:-session)?"]
+journalmatch = _SYSTEMD_UNIT=sshd.service + _SYSTEMD_UNIT=ssh.service
+               _COMM=sshd + _COMM=sshd-session

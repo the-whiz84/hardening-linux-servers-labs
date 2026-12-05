@@ -1,15 +1,51 @@
 {
-  "groups": {
-    "group:admins": ["admin@example.com"]
-  },
+  // Book 1 Lesson 5.3 policy, unchanged, plus one Book 2 test.
   "tagOwners": {
-    "tag:server": ["group:admins"]
+    "tag:server": ["autogroup:admin"],
+    "tag:admin": ["autogroup:admin"]
   },
-  "acls": [
+  "grants": [
+    // Keep personal untagged devices reachable (never matches tags).
     {
-      "action": "accept",
-      "src": ["group:admins"],
-      "dst": ["tag:server:22,8443,9443"]
+      "src": ["autogroup:member"],
+      "dst": ["autogroup:self"],
+      "ip": ["*"]
+    },
+    // Admin workstations: SSH + HTTPS to tagged servers.
+    {
+      "src": ["tag:admin"],
+      "dst": ["tag:server"],
+      "ip": ["tcp:22", "tcp:443", "tcp:8443", "tcp:9443"]
+    },
+    // Normal members: private apps (:8443, :9443) only, no SSH.
+    {
+      "src": ["autogroup:member"],
+      "dst": ["tag:server"],
+      "ip": ["tcp:8443", "tcp:9443"]
+    }
+  ],
+  "tests": [
+    {
+      "src": "tag:admin",
+      "proto": "tcp",
+      "accept": [
+        "tag:server:22",
+        "tag:server:443",
+        "tag:server:8443",
+        "tag:server:9443"
+      ]
+    },
+    {
+      "src": "ops@example.com",
+      "proto": "tcp",
+      "accept": ["tag:server:8443", "tag:server:9443"],
+      "deny": ["tag:server:22"]
+    },
+    // Book 2: a compromised server cannot SSH to another server.
+    {
+      "src": "tag:server",
+      "proto": "tcp",
+      "deny": ["tag:server:22"]
     }
   ]
 }

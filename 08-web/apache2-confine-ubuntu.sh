@@ -58,9 +58,11 @@ echo 'outbound_net=' . ($s === false ? 'denied' : 'allowed') . "\n";
 EOF
 chmod 0644 /var/www/hls-app/check.php
 
+# zz- sorts after security.conf, whose ServerTokens OS would win.
+a2disconf -q hls-limits 2>/dev/null || true
 install -m 0644 "${SCRIPT_DIR}/apache-limits.conf" \
-  /etc/apache2/conf-available/hls-limits.conf
-a2enconf -q hls-limits
+  /etc/apache2/conf-available/zz-hls-limits.conf
+a2enconf -q zz-hls-limits
 
 cat <<'EOF' > /etc/apache2/conf-available/hls-app.conf
 Alias /hls-app /var/www/hls-app

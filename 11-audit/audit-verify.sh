@@ -34,8 +34,8 @@ for k in $KEYS; do
 done
 
 echo "=== Test event: touch sshd_config (timestamp only) ==="
-# chmod to the current mode makes no syscall, so it never fires the
-# watch. touch -c only updates the timestamp of the existing file.
+# touch -c only updates the timestamp of the existing file, so the
+# test event can never leave sshd_config with a different mode.
 touch -c /etc/ssh/sshd_config
 sleep 1
 # --input-logs: without it, ausearch reads stdin whenever stdin is
