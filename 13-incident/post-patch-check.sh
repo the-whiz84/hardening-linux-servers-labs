@@ -64,13 +64,14 @@ printf 'Kernel running %s, newest installed %s\n' "$(uname -r)" \
 [ "$(uname -r)" = "$newest" ] || warn "Reboot to run the new kernel."
 [ ! -e /run/reboot-required ] || warn "/run/reboot-required is set."
 # Processes still mapping replaced (deleted) files need a restart.
-stale="$(grep -l ' (deleted)$' /proc/[0-9]*/maps 2>/dev/null \
-  | while read -r m; do
-      pid="${m#/proc/}"; pid="${pid%/maps}"
-      if grep -qE ' /usr/[^ ]+ \(deleted\)$' "$m" 2>/dev/null; then
-        printf '%s(%s) ' "$(cat "/proc/${pid}/comm" 2>/dev/null)" "$pid"
-      fi
-    done)"
+# One grep for all PIDs: after a glibc update, every process matches.
+stale=""
+while read -r m; do
+  pid="${m#/proc/}"; pid="${pid%/maps}"
+  comm=""; read -r comm 2>/dev/null < "/proc/${pid}/comm" || true
+  stale+="${comm}(${pid}) "
+done < <(grep -lE ' /usr/[^ ]+ \(deleted\)$' /proc/[0-9]*/maps \
+  2>/dev/null)
 if [ -n "$stale" ]; then
   warn "Still running replaced files, restart: ${stale}"
 else

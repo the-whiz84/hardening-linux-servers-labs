@@ -121,23 +121,31 @@ else
     if [ "$HLS_OS" = "rhel" ]; then rpm -ql "$p" 2>/dev/null
     else dpkg -L "$p" 2>/dev/null; fi
   done | grep -E '/(s?bin|lib[^/]*)/' | while read -r f; do
-    # regular files only, resolved: maps shows the real path
-    [ -f "$f" ] && readlink -f "$f"
-  done | sort -u > "$files" || true
-  for m in /proc/[0-9]*/maps; do
+    [ -f "$f" ] && printf '%s\n' "$f"   # regular files only
+  done | xargs -r -d '\n' readlink -f -- | sort -u > "$files" || true
+  # Exec once per run, not per file or PID: Lesson 11.1's root-cmd
+  # rule logs every exec, and kernel packages list ~5,000 files.
+  maps=(/proc/[0-9]*/maps)
+  mapfile -t hits < <(grep -lF -f "$files" "${maps[@]}" 2>/dev/null)
+  declare -A sockets=()   # pid -> "tcp 0.0.0.0:22,tcp [::]:22"
+  while IFS=$'\t' read -r sp sk; do
+    if [ -n "$sp" ]; then sockets[$sp]+="${sockets[$sp]:+,}$sk"; fi
+  done < <(ss -tulnpH 2>/dev/null | awk '{ u = $0
+    while (match(u, /pid=[0-9]+,/)) {
+      print substr(u, RSTART + 4, RLENGTH - 5) "\t" $1 " " $5
+      u = substr(u, RSTART + RLENGTH) } }' | sort -u)
+  for m in "${hits[@]}"; do
     pid="${m#/proc/}"; pid="${pid%/maps}"
-    grep -qF -f "$files" "$m" 2>/dev/null || continue
-    where=host
+    where=host cgroup='' comm='?'
+    read -r -d '' cgroup 2>/dev/null < "/proc/${pid}/cgroup" || true
+    read -r comm 2>/dev/null < "/proc/${pid}/comm" || comm='?'
     # The cgroup names the runtime. Mount namespaces and roots do
     # not: systemd sandboxes (Lesson 9.2) and chrooting daemons
     # differ too.
-    if grep -qE 'docker-|libpod-|kubepods|crio-' \
-      "/proc/${pid}/cgroup" 2>/dev/null; then
+    if [[ "$cgroup" =~ docker-|libpod-|kubepods|crio- ]]; then
       where=container
     fi
-    comm="$(cat "/proc/${pid}/comm" 2>/dev/null || echo '?')"
-    socks="$(ss -tulnpH 2>/dev/null | { grep "pid=${pid}," || true; } \
-      | awk '{print $1 " " $5}' | sort -u | paste -sd, -)"
+    socks="${sockets[$pid]:-}"
     printf '  pid %-7s %-16s %-9s %s\n' "$pid" "$comm" "$where" \
       "${socks:-no listening sockets}"
     if [ "$where" = host ] && [ -n "$socks" ]; then

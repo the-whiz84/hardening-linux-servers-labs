@@ -52,7 +52,7 @@ git checkout v1.0
 | Kernel & procps (Ch 10) | `6.12.0-264.22.1.el10_3` | `7.0.0-44-generic` (`linux 7.0.0-44.44`), `procps 2:4.0.4-9ubuntu1` |
 | audit (Ch 11) | `audit 4.2.1-3.el10` | `auditd 1:4.1.2-1ubuntu0.1` (not installed by default) |
 | AIDE (Ch 11) | `0.19.2-7.el10` | `aide 0.19.2-3` + `aide-common 0.19.2-3` (not installed by default) |
-| rsyslog (Ch 11) | `rsyslog 8.2604.0-5.el10_3.4`, `rsyslog-openssl 8.2604.0-5.el10_3.4`, `openssl 3.5.9-1.el10_3` (the CLI is not in a minimal install) | `8.2512.0-1ubuntu4.3`; `rsyslog-openssl 8.2512.0-1ubuntu4.3` (not installed by default) |
+| rsyslog (Ch 11) | `rsyslog 8.2604.0-5.el10_3.4`, `rsyslog-openssl 8.2604.0-5.el10_3.4`, `openssl 3.5.9-1.el10_3` (the CLI is not in a minimal install) | `8.2512.0-1ubuntu4.4`; `rsyslog-openssl 8.2512.0-1ubuntu4.4` (4.3 tested 2026-12-04; 4.4 forwarding re-tested 2026-12-05) (not installed by default) |
 | Podman / crun (Ch 14) | `podman 6.1.4-1.el10_3`, `crun 1.30.1-2.el10_2`, `container-selinux 2.250.0-1.el10`, `netavark 2.1.0-1.el10`, `passt 0^20260728.gf8df3f1-1.el10` (installed on `rhel-labs` 2026-12-02; rootless, cgroups v2, subuid `524288:65536` preassigned) | `podman 5.7.0+ds2-3build1` (universe) |
 | Image scanner (Ch 14.2) | Trivy `v0.77.0` (2026-12-01) | Trivy `v0.77.0` (2026-12-01) |
 | cosign (Ch 14.2) | upstream `v3.1.6` (`2026-11-25`, `cosign-linux-amd64` SHA-256 `318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6`; no `cosign` RPM in RHEL 10) | `cosign 2.6.2-1` (`universe`, verified `OK` against `trivy_0.77.0_checksums.txt.sigstore.json`) |
